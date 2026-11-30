@@ -1,0 +1,289 @@
+<!--
+  이든 케어 - 아임웹 붙여넣기용 (파일 1개짜리, v2: 아임웹 스타일 충돌 방지 강화판)
+  사용법: 아임웹 편집 화면에서 [위젯 추가] → [코드(HTML 삽입)] 위젯을 넣고,
+          이 파일의 내용 전체를 그대로 붙여넣으세요. (이 주석은 지워도 됩니다)
+  - 클래스 이름을 모두 ec- 로 시작하게 바꿔 아임웹의 .container, .section, .card, .btn 등과 겹치지 않습니다.
+  - 색상은 CSS 변수 대신 실제 색상값을 직접 썼습니다.
+  - 글꼴, 색상, 배치 속성에 !important 를 붙여 아임웹 스타일이 덮어쓰지 못하게 했습니다.
+  - 헤더와 푸터는 아임웹 것을 쓰므로 넣지 않았습니다. 소개 영상(video.html)은 포함하지 않았습니다.
+-->
+<style>
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+/* ===== 바깥 틀: 아임웹 영역 폭과 상관없이 화면 전체 폭으로 펼치기 ===== */
+#eden {
+  display: block !important; position: relative !important; left: 50% !important;
+  width: 100vw !important; max-width: 100vw !important; margin: 0 0 0 -50vw !important; padding: 0 !important;
+  overflow: hidden !important; box-sizing: border-box !important;
+  font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif !important;
+  font-size: 16px !important; font-weight: 400 !important; font-style: normal !important;
+  line-height: 1.7 !important; letter-spacing: normal !important;
+  color: #25312c !important; background: #ffffff !important;
+  word-break: keep-all !important; text-align: left !important; text-transform: none !important;
+}
+#eden *, #eden *::before, #eden *::after {
+  box-sizing: border-box !important; margin: 0; padding: 0;
+  font-family: inherit !important; letter-spacing: normal !important;
+}
+#eden a { color: inherit !important; text-decoration: none !important; background: none; border: 0; }
+#eden ul, #eden ol { list-style: none !important; }
+#eden li { list-style: none !important; }
+#eden li::marker { content: "" !important; }
+#eden section { display: block !important; width: 100% !important; float: none !important; position: static !important; }
+#eden p, #eden h1, #eden h2, #eden h3, #eden span, #eden li, #eden footer, #eden summary, #eden label, #eden blockquote {
+  font-family: inherit !important; text-transform: none !important; word-break: keep-all !important;
+}
+
+/* ===== 공통 ===== */
+#eden .ec-wrap { display: block !important; width: 92% !important; max-width: 1080px !important; margin: 0 auto !important; float: none !important; }
+#eden .ec-narrow { max-width: 760px !important; }
+#eden .ec-center { text-align: center !important; }
+
+#eden .ec-btn {
+  display: inline-block !important; padding: 14px 28px !important; border-radius: 999px !important;
+  background: #2f9e6f !important; color: #ffffff !important; border: 2px solid #2f9e6f !important;
+  font-weight: 700 !important; font-size: 16px !important; line-height: 1.4 !important;
+  cursor: pointer; text-align: center !important; width: auto !important; height: auto !important;
+  transition: transform .15s, background .2s;
+}
+#eden .ec-btn:hover { background: #1f7a54 !important; border-color: #1f7a54 !important; transform: translateY(-2px); }
+#eden .ec-btn-outline { background: transparent !important; color: #1f7a54 !important; }
+#eden .ec-btn-outline:hover { color: #ffffff !important; }
+
+#eden .ec-eyebrow { display: block !important; color: #2f9e6f !important; font-weight: 700 !important; letter-spacing: .08em !important; text-transform: uppercase !important; font-size: 14.4px !important; line-height: 1.7 !important; margin: 0 0 8px 0 !important; }
+#eden .ec-h1 { display: block !important; font-size: 51px !important; line-height: 1.3 !important; margin: 0 0 18px 0 !important; font-weight: 800 !important; color: #25312c !important; }
+#eden .ec-h2 { display: block !important; font-size: 35px !important; line-height: 1.35 !important; margin: 0 0 36px 0 !important; font-weight: 800 !important; color: #25312c !important; }
+#eden .ec-h3 { display: block !important; font-size: 18.4px !important; line-height: 1.5 !important; font-weight: 700 !important; color: #25312c !important; margin: 0 !important; }
+#eden .ec-accent { color: #2f9e6f !important; }
+#eden .ec-lead { display: block !important; font-size: 18.4px !important; color: #62706a !important; margin: 0 0 30px 0 !important; }
+#eden .ec-actions { display: flex !important; gap: 12px !important; flex-wrap: wrap !important; }
+#eden .ec-p { display: block !important; font-size: 16px !important; color: #25312c !important; line-height: 1.7 !important; margin: 0 !important; }
+
+/* ===== 구역 ===== */
+#eden .ec-hero { background: linear-gradient(135deg, #e8f6ef, #fffaf2) !important; padding: 90px 0 !important; }
+#eden .ec-stats { background: #1f7a54 !important; color: #ffffff !important; padding: 34px 0 !important; }
+#eden .ec-stats-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 16px !important; text-align: center !important; }
+#eden .ec-stat { display: flex !important; flex-direction: column !important; align-items: center !important; color: #ffffff !important; }
+#eden .ec-stat strong { display: block !important; font-size: 35px !important; font-weight: 700 !important; line-height: 1.4 !important; color: #ffffff !important; }
+#eden .ec-stat span { display: block !important; opacity: .9; color: #ffffff !important; font-size: 16px !important; }
+
+#eden .ec-section { padding: 90px 0 !important; background: #ffffff !important; }
+#eden .ec-alt { background: #fffaf2 !important; }
+#eden .ec-contact { background: #e8f6ef !important; }
+#eden .ec-two { display: grid !important; grid-template-columns: 1fr 1.2fr !important; gap: 50px !important; align-items: start !important; }
+#eden .ec-two .ec-p + .ec-p { margin-top: 14px !important; }
+#eden .ec-two .ec-h2 { margin-bottom: 16px !important; }
+
+#eden .ec-cards { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important; gap: 22px !important; }
+#eden .ec-card { display: block !important; background: #ffffff !important; border-radius: 18px !important; padding: 30px 26px !important; box-shadow: 0 8px 24px rgba(31,122,84,.1) !important; border: 0 !important; transition: transform .2s; }
+#eden .ec-card:hover { transform: translateY(-5px); }
+#eden .ec-icon { display: block !important; font-size: 35px !important; line-height: 1.4 !important; margin-bottom: 10px !important; }
+#eden .ec-card .ec-h3 { margin-bottom: 8px !important; }
+#eden .ec-card .ec-p { color: #62706a !important; }
+#eden .ec-quote { font-style: normal !important; color: #25312c !important; quotes: none; }
+#eden .ec-quote::before, #eden .ec-quote::after { content: none !important; }
+#eden .ec-quote footer { display: block !important; margin-top: 14px !important; color: #1f7a54 !important; font-weight: 700 !important; font-size: 14.7px !important; }
+#eden .ec-note { display: block !important; text-align: center !important; color: #62706a !important; font-size: 13.6px !important; margin-top: 22px !important; }
+
+#eden .ec-features { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important; gap: 24px !important; }
+#eden .ec-feature { display: block !important; border-top: 3px solid #2f9e6f !important; padding-top: 18px !important; }
+#eden .ec-num { display: block !important; color: #2f9e6f !important; font-weight: 800 !important; font-size: 22.4px !important; line-height: 1.5 !important; }
+#eden .ec-feature .ec-h3 { margin: 4px 0 6px !important; }
+#eden .ec-feature .ec-p { color: #62706a !important; }
+
+#eden .ec-steps { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important; gap: 22px !important; }
+#eden .ec-step { display: block !important; background: #ffffff !important; border-radius: 18px !important; padding: 28px 22px !important; text-align: center !important; box-shadow: 0 8px 24px rgba(31,122,84,.1) !important; }
+#eden .ec-step b { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 42px !important; height: 42px !important; border-radius: 50% !important; background: #2f9e6f !important; color: #ffffff !important; margin-bottom: 10px !important; font-weight: 700 !important; }
+#eden .ec-step .ec-p { color: #62706a !important; font-size: 15.2px !important; }
+
+#eden .ec-faq { display: block !important; background: #ffffff !important; border-radius: 14px !important; padding: 18px 22px !important; margin: 0 0 12px 0 !important; box-shadow: 0 8px 24px rgba(31,122,84,.1) !important; border: 0 !important; }
+#eden .ec-faq summary { display: list-item !important; cursor: pointer; font-weight: 700 !important; color: #25312c !important; font-size: 16px !important; }
+#eden .ec-faq .ec-p { margin-top: 10px !important; color: #62706a !important; }
+
+#eden .ec-list { display: grid !important; gap: 8px !important; margin-top: 20px !important; font-weight: 500 !important; }
+#eden .ec-list li { display: block !important; color: #25312c !important; }
+#eden .ec-form { display: grid !important; gap: 16px !important; background: #ffffff !important; padding: 30px !important; border-radius: 18px !important; box-shadow: 0 8px 24px rgba(31,122,84,.1) !important; border: 0 !important; margin: 0 !important; }
+#eden .ec-form label { display: grid !important; gap: 6px !important; font-weight: 600 !important; font-size: 15.2px !important; color: #25312c !important; }
+#eden .ec-form input, #eden .ec-form select, #eden .ec-form textarea {
+  display: block !important; font: inherit !important; font-family: inherit !important; font-size: 16px !important; font-weight: 400 !important;
+  width: 100% !important; height: auto !important; min-height: 0 !important; padding: 12px 14px !important;
+  border: 1.5px solid #d5e2db !important; border-radius: 10px !important; background: #fcfefd !important; color: #25312c !important;
+  box-shadow: none !important; margin: 0 !important; line-height: 1.5 !important;
+}
+#eden .ec-form input:focus, #eden .ec-form select:focus, #eden .ec-form textarea:focus { outline: none !important; border-color: #2f9e6f !important; box-shadow: 0 0 0 3px rgba(47,158,111,.15) !important; }
+#eden .ec-form .ec-invalid { border-color: #d64545 !important; }
+#eden .ec-form button.ec-btn { width: 100% !important; font-family: inherit !important; }
+#eden .ec-msg { display: block !important; min-height: 1.4em; font-weight: 600 !important; color: #1f7a54 !important; }
+#eden .ec-msg.ec-error { color: #d64545 !important; }
+
+/* ===== 모바일 ===== */
+@media (max-width: 820px) {
+  #eden .ec-two { grid-template-columns: 1fr !important; gap: 24px !important; }
+  #eden .ec-stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  #eden .ec-section { padding: 64px 0 !important; }
+  #eden .ec-hero { padding: 60px 0 !important; }
+  #eden .ec-h1 { font-size: 32px !important; }
+  #eden .ec-h2 { font-size: 26px !important; }
+}
+</style>
+
+<div id="eden">
+  <section class="ec-hero" id="eden-home">
+    <div class="ec-wrap">
+      <span class="ec-eyebrow">Eden Care</span>
+      <h1 class="ec-h1">마음까지 돌보는<br><span class="ec-accent">따뜻한 케어</span>, 이든 케어</h1>
+      <p class="ec-lead">전문 케어 인력이 진료 예약부터 이동, 진료 후 안내까지 곁에서 함께합니다. <br>어르신은 편안하게, 가족은 안심하실 수 있도록 정성을 다하겠습니다.</p>
+      <div class="ec-actions">
+        <a href="#eden-contact" class="ec-btn" data-eden-scroll>무료 상담 신청</a>
+        <a href="#eden-services" class="ec-btn ec-btn-outline" data-eden-scroll>서비스 살펴보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ec-stats">
+    <div class="ec-wrap ec-stats-grid">
+      <div class="ec-stat"><strong>60</strong><span>+ 무료 체험 신청 가정</span></div>
+      <div class="ec-stat"><strong>98</strong><span>% 이용자 만족도</span></div>
+      <div class="ec-stat"><strong>30</strong><span>+ 전문 케어 인력</span></div>
+      <div class="ec-stat"><strong>24</strong><span>시간 상담 지원</span></div>
+    </div>
+  </section>
+
+  <section class="ec-section" id="eden-about">
+    <div class="ec-wrap ec-two">
+      <div>
+        <span class="ec-eyebrow">About</span>
+        <h2 class="ec-h2">이든 케어를 소개합니다</h2>
+      </div>
+      <div>
+        <p class="ec-p">'이든(Eden)'은 낙원, 가장 편안한 곳을 뜻합니다. 이든 케어는 병원을 찾아야 하는 순간에도 누구나 혼자가 아니라, 존엄하고 편안하게 진료를 받을 수 있어야 한다는 믿음으로 시작했습니다.</p>
+        <p class="ec-p">이용자 한 분 한 분의 건강 상태와 생활 습관, 가족의 이야기를 먼저 듣고, 병원 동행에 필요한 플랜을 설계합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ec-section ec-alt" id="eden-services">
+    <div class="ec-wrap">
+      <span class="ec-eyebrow ec-center">Services</span>
+      <h2 class="ec-h2 ec-center">이든 케어의 서비스</h2>
+      <div class="ec-cards">
+        <article class="ec-card"><span class="ec-icon">🚐</span><h3 class="ec-h3">병원 동행</h3><p class="ec-p">진료 예약부터 이동, 진료 후 안내까지 보호자를 대신해 함께합니다.</p></article>
+        <article class="ec-card"><span class="ec-icon">🌙</span><h3 class="ec-h3">야간·주말 병원 동행</h3><p class="ec-p">야간·주말 병원 동행 서비스를 갖추고 있습니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ec-section" id="eden-why">
+    <div class="ec-wrap">
+      <span class="ec-eyebrow ec-center">Why Eden Care</span>
+      <h2 class="ec-h2 ec-center">이든 케어가 다른 이유</h2>
+      <div class="ec-features">
+        <div class="ec-feature"><span class="ec-num">01</span><h3 class="ec-h3">검증된 전문 인력</h3><p class="ec-p">자격과 경력을 확인하고 정기 교육을 거친 케어 전문가를 배정합니다.</p></div>
+        <div class="ec-feature"><span class="ec-num">02</span><h3 class="ec-h3">1:1 맞춤 케어 플랜</h3><p class="ec-p">초기 상담을 바탕으로 병원 동행 일정을 맞추어 드립니다.</p></div>
+        <div class="ec-feature"><span class="ec-num">03</span><h3 class="ec-h3">투명한 케어 리포트</h3><p class="ec-p">병원 동행의 진료 내용을 기록해 보호자에게 공유합니다.</p></div>
+        <div class="ec-feature"><span class="ec-num">04</span><h3 class="ec-h3">상담 채널 운영</h3><p class="ec-p">24시간 상담 채널로 만일에 대비합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ec-section ec-alt" id="eden-process">
+    <div class="ec-wrap">
+      <span class="ec-eyebrow ec-center">Process</span>
+      <h2 class="ec-h2 ec-center">이용 방법</h2>
+      <ol class="ec-steps">
+        <li class="ec-step"><b>1</b><h3 class="ec-h3">상담 신청</h3><p class="ec-p">전화 또는 온라인으로 편하게 문의하세요.</p></li>
+        <li class="ec-step"><b>2</b><h3 class="ec-h3">동행 방문</h3><p class="ec-p">전문가와 자원봉사자가 함께 동행하여 방문하고, 상태와 필요한 도움을 확인합니다.</p></li>
+        <li class="ec-step"><b>3</b><h3 class="ec-h3">케어 플랜 설계</h3><p class="ec-p">병원 예약시간에 맞춰 담당 인력을 안내해 드려요.</p></li>
+        <li class="ec-step"><b>4</b><h3 class="ec-h3">케어 시작</h3><p class="ec-p">진료 예약부터 병원 동행까지 정성껏 마무리하고, 진료 후에는 그 내용을 보호자께 안내드립니다..</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="ec-section" id="eden-reviews">
+    <div class="ec-wrap">
+      <span class="ec-eyebrow ec-center">Reviews</span>
+      <h2 class="ec-h2 ec-center">무료 체험 이용 가족의 이야기</h2>
+      <div class="ec-cards">
+        <blockquote class="ec-card ec-quote">“어머니가 깁스를 하고 계셔서 병원 방문시 걱정이 많았는데, 2분이 오셔서 동행해 주셔서 안심할 수 있었습니다.”<footer>— 김OO 보호자</footer></blockquote>
+        <blockquote class="ec-card ec-quote">“상담부터 배정까지 모든 과정이 친절하고 빨랐어요. 믿고 맡길 수 있었습니다.”<footer>— 이OO 보호자</footer></blockquote>
+        <blockquote class="ec-card ec-quote">“병원진료 혼자 못가시던 아버지가 미안해 하셨는데, 케어인력으로 다녀오신 뒤에는 만족해하시고 정기적으로 이용하고 싶어하시네요.”<footer>— 박OO 보호자</footer></blockquote>
+        <blockquote class="ec-card ec-quote">“병원에 혼자 갈 수 없었는데 지인에게 무료체험 기회를 듣고 동행을 신청했습니다. 진료 중에서 함께 듣고 집까지 동행해주니까 너무 좋네요.”<footer>— 김OO 체험자</footer></blockquote>
+        <blockquote class="ec-card ec-quote">“워킹맘이라 어머니모시고 병원진료를 가려면 반차를 써야했는데 덕분에 마음 놓고 근무할 수 있었습니다. 어머니는 진료보면 의사선생님 말씀을 잘 기억못하셨는데, 진료내용과 약 복용법을 알려주셔서 더 고마웠습니다.”<footer>— 정OO 보호자</footer></blockquote>
+        <blockquote class="ec-card ec-quote">“지인이 무료체험을 알려줘서 친정아버지 병원 동행을 사용했는데, 앞으로도 병원갈 때마다 이용하고 싶네요.”<footer>— 최OO 보호자</footer></blockquote>
+
+      </div>
+      <span class="ec-note">※ 무료 체험을 신청하시고 제공 받으신 보호자분들의 후기입니다.</span>
+    </div>
+  </section>
+
+  <section class="ec-section ec-alt" id="eden-faq">
+    <div class="ec-wrap ec-narrow">
+      <span class="ec-eyebrow ec-center">FAQ</span>
+      <h2 class="ec-h2 ec-center">자주 묻는 질문</h2>
+      <details class="ec-faq"><summary>상담은 비용이 드나요?</summary><p class="ec-p">무료체험 기간 중 상담과 동행 방문은 무료로 진행됩니다.</p></details>
+      <details class="ec-faq"><summary>원하는 시간대에 이용할 수 있나요?</summary><p class="ec-p">주간·야간·주말 등 상황에 맞춰 일정 조율이 가능합니다.</p></details>
+      <details class="ec-faq"><summary>담당 케어 인력을 바꿀 수 있나요?</summary><p class="ec-p">언제든 요청하시면 상담을 통해 조정해 드립니다.</p></details>
+      <details class="ec-faq"><summary>서비스 지역은 어디인가요?</summary><p class="ec-p">서비스 가능 지역은 상담 시 안내해 드립니다.</p></details>
+    </div>
+  </section>
+
+  <section class="ec-section ec-contact" id="eden-contact">
+    <div class="ec-wrap ec-two">
+      <div>
+        <span class="ec-eyebrow">Contact</span>
+        <h2 class="ec-h2">무료 상담 신청</h2>
+        <p class="ec-p">남겨주신 연락처로 담당자가 빠르게 연락드립니다.</p>
+        <ul class="ec-list">
+          <li>📞 <a href="tel:01092357556">010-9235-7556</a></li>
+          <li>✉️ <a href="mailto:rosekd@kakao.com">rosekd@kakao.com</a></li>
+          <li>🕘 평일 09:00–18:00 (긴급 상담 24시간)</li>
+        </ul>
+      </div>
+      <form id="eden-form" class="ec-form" novalidate>
+        <label>이름<input type="text" name="name" placeholder="홍길동"></label>
+        <label>연락처<input type="tel" name="phone" placeholder="010-0000-0000"></label>
+        <label>문의 유형
+          <select name="type"><option>병원 동행</option><option>야간·주말 병원 동행</option><option>기타</option></select>
+        </label>
+        <label>문의 내용<textarea name="message" rows="4" placeholder="궁금한 점을 남겨주세요"></textarea></label>
+        <button class="ec-btn" type="submit">상담 신청하기</button>
+        <p class="ec-msg" id="eden-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById("eden");
+  if (!root) return;
+
+  // 버튼 클릭 시 해당 섹션으로 부드럽게 이동 (아임웹의 # 주소 처리와 충돌 방지)
+  root.querySelectorAll("[data-eden-scroll]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var target = document.querySelector(a.getAttribute("href"));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // 상담 폼 (데모: 서버로 전송하지 않음)
+  var form = document.getElementById("eden-form");
+  var msg = document.getElementById("eden-msg");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = form.elements["name"];
+    var phone = form.elements["phone"];
+    var ok = true;
+    name.classList.remove("ec-invalid");
+    phone.classList.remove("ec-invalid");
+    if (!name.value.trim()) { name.classList.add("ec-invalid"); ok = false; }
+    if (!/^[0-9\-\s+]{9,15}$/.test(phone.value.trim())) { phone.classList.add("ec-invalid"); ok = false; }
+    msg.classList.toggle("ec-error", !ok);
+    if (!ok) { msg.textContent = "이름과 올바른 연락처를 입력해 주세요."; return; }
+    msg.textContent = name.value.trim() + "님, 상담 신청이 접수되었습니다. 곧 연락드리겠습니다.";
+    form.reset();
+  });
+})();
+</script>
